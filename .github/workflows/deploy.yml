@@ -48,15 +48,8 @@ jobs:
         run: npm ci
       - name: Instalar Vercel CLI
         run: npm install --global vercel@latest
-      - name: Obter configuração de produção
+      # A Vercel só disponibiliza variáveis sensíveis no ambiente remoto de build.
+      - name: Construir e publicar na Vercel após aprovação dos testes
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-      - name: Construir artefato de produção
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel build --prod --token="$VERCEL_TOKEN"
-      - name: Publicar após aprovação dos testes
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+        run: vercel deploy --yes --prod --token="$VERCEL_TOKEN"
