@@ -9,3 +9,6 @@ dist/
 .coisas
 coisas.txt
 !.env.example
+playwright-report/
+test-results/
+coverage/
